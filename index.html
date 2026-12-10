@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Angel Number Calculator – Find Your Angel Number Meaning</title>
+<meta name="description" content="Free open-source angel number calculator. Enter any number (111, 444, 1212, 8888) and get its root number and core meaning in seconds.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f4fd;color:#2a1a37;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #e3dbf5;border-radius:16px;padding:28px;max-width:440px;width:92%;box-shadow:0 8px 30px rgba(74,42,138,.08)}
+h1{color:#4a2a8a;font-size:1.5em;margin:0 0 6px}p{line-height:1.55}
+input{width:100%;box-sizing:border-box;font-size:1.3em;padding:12px;border:2px solid #e3dbf5;border-radius:10px}
+button{margin-top:12px;width:100%;background:#4a2a8a;color:#fff;border:0;border-radius:30px;padding:12px;font-size:1em;font-weight:700;cursor:pointer}
+#out{margin-top:18px}.root{font-size:2.2em;font-weight:800;color:#4a2a8a}
+footer{font-size:.85em;margin-top:18px;color:#6b5a78}a{color:#4a2a8a}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Angel Number Calculator</h1>
+<p>Type the number you keep seeing (for example 111, 444, 1212 or 8888).</p>
+<input id="n" inputmode="numeric" placeholder="e.g. 1212">
+<button onclick="calc()">Show meaning</button>
+<div id="out"></div>
+<footer>Full meanings for love, twin flames and money on <a href="https://angelnumbermean.com/">AngelNumberMean.com</a>. Open source under the MIT license.</footer>
+</div>
+<script src="angel-number.js"></script>
+<script>
+function calc(){const v=document.getElementById('n').value.replace(/\D/g,'');const o=document.getElementById('out');if(!v){o.innerHTML='<p>Please enter a number.</p>';return}const r=AngelNumber.reduce(v);const m=AngelNumber.meaning(r);o.innerHTML='<div class="root">'+v+' → '+r+'</div><p><strong>'+m.theme+'</strong>: '+m.text+'</p><p><a href="'+AngelNumber.url(v)+'">Read the full '+v+' angel number meaning</a></p>'}
+document.getElementById('n').addEventListener('keydown',e=>{if(e.key==='Enter')calc()});
+</script>
+</body>
+</html>
